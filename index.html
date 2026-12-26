@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roleta dos X-Men | Sorteador Completo com Categorias</title>
+
+  <!-- SEO & Indexação -->
+  <meta name="description" content="Sorteie personagens dos X-Men com nomes completos, categorias masculina e feminina separadas, filtro por cor/raça, preview em imagem PNG e download automático." />
+  <meta name="keywords" content="roleta x-men, sorteador x-men, personagens x-men, mutantes marvel, roleta mutante, x-men nomes completos" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Roleta X-Men" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="canonical" href="https://roletaxmen.onrender.com/" />
+
+  <!-- Preview ao compartilhar (Open Graph / WhatsApp / Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://roletaxmen.onrender.com/" />
+  <meta property="og:title" content="Roleta dos X-Men | Sorteador Completo" />
+  <meta property="og:description" content="Gire a roleta dos X-Men com categorias masculina e feminina, nomes completos, filtro por cor/raça e card para download!" />
+  <meta property="og:image" content="https://roletaxmen.onrender.com/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://roletaxmen.onrender.com/" />
+  <meta name="twitter:title" content="Roleta dos X-Men | Sorteador Completo" />
+  <meta name="twitter:description" content="Sorteie mutantes dos X-Men com nomes completos, categorias separadas e card PNG." />
+  <meta name="twitter:image" content="https://roletaxmen.onrender.com/preview.png" />
+
+  <!-- Ícones (Favicon & Apple Touch Icon em SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a1020' stroke='%23facc15' stroke-width='6'/%3E%3Cpath d='M25 25 L75 75 M75 25 L25 75' stroke='%23facc15' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a1020' stroke='%23facc15' stroke-width='6'/%3E%3Cpath d='M25 25 L75 75 M75 25 L25 75' stroke='%23facc15' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Dados Estruturados (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Roleta dos X-Men",
+    "url": "https://roletaxmen.onrender.com/",
+    "description": "Aplicativo interativo de roleta para sortear personagens dos X-Men com nomes completos, categorias masculina e feminina e filtro por cor/raça.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "All",
+    "inLanguage": "pt-BR",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #16223d;
+      --accent: #facc15;
+      --accent-2: #38bdf8;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(250, 204, 21, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132040 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1rem 1.5rem;
+      background: rgba(10, 16, 32, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0a1020;
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.25rem;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a1020;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+    .btn-primary:hover { background: #fde047; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
+    .btn-danger:hover { background: var(--danger); color: white; }
+    .btn-success { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: #bbf7d0; }
+    .btn-active { background: var(--accent-2); color: #04101f; border-color: var(--accent-2); }
+
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .wheel-section {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #070b14;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(520px, 88vw);
+      height: min(520px, 88vw);
+      display: grid;
+      place-items: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 34px solid var(--accent);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      z-index: 5;
+    }
+
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.25), 0 0 0 6px var(--accent);
+      background: #0b1224;
+    }
+
+    .spin-center-btn {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde047 0%, #eab308 100%);
+      color: #070b14;
+      border: 4px solid #070b14;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+      transition: transform 0.15s;
+      z-index: 4;
+    }
+
+    .spin-center-btn:hover:not(:disabled) { transform: scale(1.06); }
+    .spin-center-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .spin-status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    aside.sidebar {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: calc(100vh - 120px);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .control-group label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #0a1020;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .list-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .char-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-right: 0.25rem;
+      min-height: 200px;
+    }
+
+    .char-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--panel-2);
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.83rem;
+    }
+
+    .char-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .char-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .char-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .char-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-2);
+    }
+
+    .badge-race {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--accent);
+    }
+
+    .add-form {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.75rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .history-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.65rem;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      max-height: 75px;
+      overflow-y: auto;
+    }
+
+    .history-chip {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.85);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 50;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--panel);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(250, 204, 21, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .modal-badges {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    #previewCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">X</div>
+      <div>
+        <h1>Roleta dos X-Men</h1>
+        <p>Nomes completos • Categorias separadas • Filtro de Cor/Raça</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="toggleAutoDownload" class="btn btn-active" type="button" aria-label="Alternar download automático">
+        Auto-Baixar: ON
+      </button>
+      <button id="toggleSound" class="btn btn-active" type="button" aria-label="Alternar som">
+        Som: ON
+      </button>
+      <button id="resetAllBtn" class="btn" type="button">Resetar Lista</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wheel-section" aria-label="Área da Roleta">
+      <nav class="tabs" aria-label="Categorias de gênero">
+        <button class="tab-btn active" data-tab="Masculino" type="button">Masculino (<span id="count-m">0</span>)</button>
+        <button class="tab-btn" data-tab="Feminino" type="button">Feminino (<span id="count-f">0</span>)</button>
+        <button class="tab-btn" data-tab="Todos" type="button">Todos (<span id="count-all">0</span>)</button>
+      </nav>
+
+      <div class="wheel-wrapper">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="600" height="600" aria-label="Roleta de personagens X-Men"></canvas>
+        <button id="spinBtn" class="spin-center-btn" type="button">GIRAR</button>
+      </div>
+
+      <p class="spin-status" id="spinStatus">Pronto para sortear!</p>
+    </section>
+
+    <aside class="sidebar" aria-label="Filtros e Gerenciamento">
+      <div class="control-group">
+        <label for="searchInput">Buscar personagem</label>
+        <input type="text" id="searchInput" placeholder="Ex: Wolverine, Logan, Tempestade..." />
+      </div>
+
+      <div class="control-group">
+        <label for="raceFilter">Filtrar por Cor / Raça</label>
+        <select id="raceFilter">
+          <option value="Todas">Todas as cores / raças</option>
+          <option value="Branco">Branco</option>
+          <option value="Negro">Negro</option>
+          <option value="Pardo / Latino">Pardo / Latino</option>
+          <option value="Asiático">Asiático</option>
+          <option value="Indígena">Indígena</option>
+          <option value="Azul">Azul</option>
+          <option value="Vermelho">Vermelho</option>
+          <option value="Cinza">Cinza</option>
+          <option value="Outro / Metálico">Outro / Metálico</option>
+        </select>
+      </div>
+
+      <div class="list-actions">
+        <button id="selectAllBtn" class="btn" type="button">Marcar visíveis</button>
+        <button id="deselectAllBtn" class="btn" type="button">Desmarcar visíveis</button>
+      </div>
+
+      <div class="char-list" id="charList" role="list"></div>
+
+      <form id="addForm" class="add-form" aria-label="Adicionar novo personagem">
+        <input type="text" id="newName" placeholder="Nome completo (ex: Codinome (Nome))" required />
+        <div class="add-row">
+          <select id="newGender">
+            <option value="Masculino">Masculino</option>
+            <option value="Feminino">Feminino</option>
+          </select>
+          <select id="newRace">
+            <option value="Branco">Branco</option>
+            <option value="Negro">Negro</option>
+            <option value="Pardo / Latino">Pardo / Latino</option>
+            <option value="Asiático">Asiático</option>
+            <option value="Indígena">Indígena</option>
+            <option value="Azul">Azul</option>
+            <option value="Vermelho">Vermelho</option>
+            <option value="Cinza">Cinza</option>
+            <option value="Outro / Metálico">Outro / Metálico</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">+ Adicionar Mutante</button>
+      </form>
+
+      <div class="history-box">
+        <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;">
+          Últimos sorteados
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div style="font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">
+        Mutante Sorteado
+      </div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-badges" id="modalBadges"></div>
+      <canvas id="previewCanvas" width="800" height="450" aria-label="Preview do card do personagem"></canvas>
+      <div class="modal-actions">
+        <button id="downloadCardBtn" class="btn btn-primary" type="button">⬇ Baixar Imagem</button>
+        <a id="googleImgLink" class="btn btn-success" href="#" target="_blank" rel="noopener noreferrer">
+          🔍 Ver Foto (Link)
+        </a>
+        <button id="removeWinnerBtn" class="btn btn-danger" type="button">Remover da Roleta</button>
+        <button id="closeModalBtn" class="btn" type="button">Fechar / Girar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Roleta dos X-Men • <a href="https://roletaxmen.onrender.com" style="color:var(--accent);text-decoration:none;">roletaxmen.onrender.com</a>
+  </footer>
+
+  <script>
+    const DEFAULT_CHARACTERS = [
+      // MASCULINO
+      { id: "m1", name: "Wolverine (James 'Logan' Howlett)", gender: "Masculino", race: "Branco", icon: "🐾", enabled: true },
+      { id: "m2", name: "Ciclope (Scott Summers)", gender: "Masculino", race: "Branco", icon: "🔴", enabled: true },
+      { id: "m3", name: "Professor X (Charles Francis Xavier)", gender: "Masculino", race: "Branco", icon: "🧠", enabled: true },
+      { id: "m4", name: "Magneto (Max Eisenhardt / Erik Lehnsherr)", gender: "Masculino", race: "Branco", icon: "🧲", enabled: true },
+      { id: "m5", name: "Gambit (Remy Etienne LeBeau)", gender: "Masculino", race: "Branco", icon: "🃏", enabled: true },
+      { id: "m6", name: "Noturno (Kurt Wagner)", gender: "Masculino", race: "Azul", icon: "🌀", enabled: true },
+      { id: "m7", name: "Fera (Henry Philip 'Hank' McCoy)", gender: "Masculino", race: "Azul", icon: "📘", enabled: true },
+      { id: "m8", name: "Homem de Gelo (Robert 'Bobby' Drake)", gender: "Masculino", race: "Branco", icon: "❄️", enabled: true },
+      { id: "m9", name: "Colossus (Piotr Nikolaievitch Rasputin)", gender: "Masculino", race: "Outro / Metálico", icon: "🛡️", enabled: true },
+      { id: "m10", name: "Anjo / Arcanjo (Warren Kenneth Worthington III)", gender: "Masculino", race: "Branco", icon: "🪽", enabled: true },
+      { id: "m11", name: "Bishop (Lucas Bishop)", gender: "Masculino", race: "Negro", icon: "⚡", enabled: true },
+      { id: "m12", name: "Cable (Nathan Christopher Charles Summers)", gender: "Masculino", race: "Branco", icon: "🦾", enabled: true },
+      { id: "m13", name: "Deadpool (Wade Winston Wilson)", gender: "Masculino", race: "Branco", icon: "⚔️", enabled: true },
+      { id: "m14", name: "Mancha Solar (Roberto da Costa)", gender: "Masculino", race: "Pardo / Latino", icon: "☀️", enabled: true },
+      { id: "m15", name: "Forge (Jonathan Silvercloud)", gender: "Masculino", race: "Indígena", icon: "🔧", enabled: true },
+      { id: "m16", name: "Apache / Warpath (James Proudstar)", gender: "Masculino", race: "Indígena", icon: "🗡️", enabled: true },
+      { id: "m17", name: "Pássaro Trovejante (John Proudstar)", gender: "Masculino", race: "Indígena", icon: "🦅", enabled: true },
+      { id: "m18", name: "Destrutor (Alexander 'Alex' Summers)", gender: "Masculino", race: "Branco", icon: "💥", enabled: true },
+      { id: "m19", name: "Banshee (Sean Cassidy)", gender: "Masculino", race: "Branco", icon: "🔊", enabled: true },
+      { id: "m20", name: "Mercúrio (Pietro Maximoff)", gender: "Masculino", race: "Branco", icon: "💨", enabled: true },
+      { id: "m21", name: "Azazel", gender: "Masculino", race: "Vermelho", icon: "🔥", enabled: true },
+      { id: "m22", name: "Apocalipse (En Sabah Nur)", gender: "Masculino", race: "Cinza", icon: "⏳", enabled: true },
+      { id: "m23", name: "Dentes-de-Sabre (Victor Creed)", gender: "Masculino", race: "Branco", icon: "🐺", enabled: true },
+      { id: "m24", name: "Fanático (Cain Marko)", gender: "Masculino", race: "Branco", icon: "🧱", enabled: true },
+      { id: "m25", name: "Sr. Sinistro (Nathaniel Essex)", gender: "Masculino", race: "Cinza", icon: "♦️", enabled: true },
+      { id: "m26", name: "Shatterstar (Gaveedra-Seven)", gender: "Masculino", race: "Branco", icon: "⚔️", enabled: true },
+      { id: "m27", name: "Míssil (Samuel 'Sam' Guthrie)", gender: "Masculino", race: "Branco", icon: "🚀", enabled: true },
+      { id: "m28", name: "Rictor (Julio Esteban Richter)", gender: "Masculino", race: "Pardo / Latino", icon: "🌋", enabled: true },
+      { id: "m29", name: "Homem-Múltiplo (James 'Jamie' Madrox)", gender: "Masculino", race: "Branco", icon: "👥", enabled: true },
+      { id: "m30", name: "Pyro (St. John Allerdyce)", gender: "Masculino", race: "Branco", icon: "🔥", enabled: true },
+      { id: "m31", name: "Groxo (Mortimer Toynbee)", gender: "Masculino", race: "Branco", icon: "🐸", enabled: true },
+      { id: "m32", name: "Blob (Frederick J. Dukes)", gender: "Masculino", race: "Branco", icon: "🪨", enabled: true },
+      { id: "m33", name: "Avalanche (Dominikos Ioannis Petrakis)", gender: "Masculino", race: "Branco", icon: "🌊", enabled: true },
+      { id: "m34", name: "Ômega Vermelho (Arkady Gregorivich Rossovich)", gender: "Masculino", race: "Cinza", icon: "⛓️", enabled: true },
+      { id: "m35", name: "Daken (Akihiro)", gender: "Masculino", race: "Asiático", icon: "🗡️", enabled: true },
+      { id: "m36", name: "Solaris (Shiro Yoshida)", gender: "Masculino", race: "Asiático", icon: "🌞", enabled: true },
+      { id: "m37", name: "Samurai de Prata (Kenuichio Harada)", gender: "Masculino", race: "Asiático", icon: "⚔️", enabled: true },
+      { id: "m38", name: "Legião (David Charles Haller)", gender: "Masculino", race: "Branco", icon: "🌀", enabled: true },
+      { id: "m39", name: "Vulcano (Gabriel Summers)", gender: "Masculino", race: "Branco", icon: "☀️", enabled: true },
+      { id: "m40", name: "Sincro (Everett Thomas)", gender: "Masculino", race: "Negro", icon: "✨", enabled: true },
+      { id: "m41", name: "Darwin (Armando Muñoz)", gender: "Masculino", race: "Pardo / Latino", icon: "🧬", enabled: true },
+      { id: "m42", name: "Prodigy (David Alleyne)", gender: "Masculino", race: "Negro", icon: "📚", enabled: true },
+      { id: "m43", name: "Fantomex (Charlie-Cluster 7)", gender: "Masculino", race: "Branco", icon: "🎭", enabled: true },
+      { id: "m44", name: "Morfo (Kevin Sydney)", gender: "Masculino", race: "Cinza", icon: "🎭", enabled: true },
+      { id: "m45", name: "Sebastian Shaw", gender: "Masculino", race: "Branco", icon: "💰", enabled: true },
+      { id: "m46", name: "Longshot", gender: "Masculino", race: "Branco", icon: "🍀", enabled: true },
+      { id: "m47", name: "Câmara (Jonothon Evan Starsmore)", gender: "Masculino", race: "Branco", icon: "🔥", enabled: true },
+      { id: "m48", name: "Bico (Barnell Bohusk)", gender: "Masculino", race: "Branco", icon: "🐦", enabled: true },
+      { id: "m49", name: "Doop", gender: "Masculino", race: "Outro / Metálico", icon: "🟢", enabled: true },
+      { id: "m50", name: "Míssil / Sunfire / Mímico (Calvin Rankin)", gender: "Masculino", race: "Branco", icon: "🪞", enabled: true },
+
+      // FEMININO
+      { id: "f1", name: "Jean Grey / Fênix (Jean Elaine Grey)", gender: "Feminino", race: "Branco", icon: "🔥", enabled: true },
+      { id: "f2", name: "Tempestade (Ororo Munroe)", gender: "Feminino", race: "Negro", icon: "⛈️", enabled: true },
+      { id: "f3", name: "Vampira (Anna Marie LeBeau)", gender: "Feminino", race: "Branco", icon: "💚", enabled: true },
+      { id: "f4", name: "Lince Negra (Katherine Anne 'Kitty' Pryde)", gender: "Feminino", race: "Branco", icon: "👻", enabled: true },
+      { id: "f5", name: "Emma Frost (Rainha Branca)", gender: "Feminino", race: "Branco", icon: "💎", enabled: true },
+      { id: "f6", name: "Psylocke (Betsy Braddock)", gender: "Feminino", race: "Branco", icon: "🦋", enabled: true },
+      { id: "f7", name: "Kwannon (Psylocke)", gender: "Feminino", race: "Asiático", icon: "🗡️", enabled: true },
+      { id: "f8", name: "Jubileu (Jubilation Lee)", gender: "Feminino", race: "Asiático", icon: "🎆", enabled: true },
+      { id: "f9", name: "Mística (Raven Darkhölme)", gender: "Feminino", race: "Azul", icon: "🔵", enabled: true },
+      { id: "f10", name: "Magia (Illyana Nikolievna Rasputina)", gender: "Feminino", race: "Branco", icon: "🗡️", enabled: true },
+      { id: "f11", name: "X-23 / Wolverine (Laura Kinney)", gender: "Feminino", race: "Branco", icon: "🐾", enabled: true },
+      { id: "f12", name: "Feiticeira Escarlate (Wanda Maximoff)", gender: "Feminino", race: "Branco", icon: "🔮", enabled: true },
+      { id: "f13", name: "Polaris (Lorna Sally Dane)", gender: "Feminino", race: "Branco", icon: "🧲", enabled: true },
+      { id: "f14", name: "Dominó (Neena Thurman)", gender: "Feminino", race: "Cinza", icon: "🎲", enabled: true },
+      { id: "f15", name: "Cristal (Alison Blaire)", gender: "Feminino", race: "Branco", icon: "🎤", enabled: true },
+      { id: "f16", name: "Lupina (Rahne Sinclair)", gender: "Feminino", race: "Branco", icon: "🐺", enabled: true },
+      { id: "f17", name: "Miragem (Danielle Moonstar)", gender: "Feminino", race: "Indígena", icon: "🏹", enabled: true },
+      { id: "f18", name: "Magma (Amara Juliana Olivians Aquilla)", gender: "Feminino", race: "Pardo / Latino", icon: "🌋", enabled: true },
+      { id: "f19", name: "Armadura (Hisako Ichiki)", gender: "Feminino", race: "Asiático", icon: "🛡️", enabled: true },
+      { id: "f20", name: "Fada (Megan Gwynn)", gender: "Feminino", race: "Branco", icon: "🧚", enabled: true },
+      { id: "f21", name: "Blink (Clarice Ferguson)", gender: "Feminino", race: "Outro / Metálico", icon: "🌀", enabled: true },
+      { id: "f22", name: "Monet St. Croix (M / Penitência)", gender: "Feminino", race: "Negro", icon: "⭐", enabled: true },
+      { id: "f23", name: "Frenesi (Joanna Cargill)", gender: "Feminino", race: "Negro", icon: "💪", enabled: true },
+      { id: "f24", name: "Cecília Reyes", gender: "Feminino", race: "Pardo / Latino", icon: "🩺", enabled: true },
+      { id: "f25", name: "Medula (Sarah Rushman)", gender: "Feminino", race: "Branco", icon: "🦴", enabled: true },
+      { id: "f26", name: "Callisto", gender: "Feminino", race: "Branco", icon: "🏴‍☠️", enabled: true },
+      { id: "f27", name: "Lady Letal (Yuriko Oyama)", gender: "Feminino", race: "Asiático", icon: "💅", enabled: true },
+      { id: "f28", name: "Selene Gallio", gender: "Feminino", race: "Branco", icon: "🦇", enabled: true },
+      { id: "f29", name: "Sina (Irene Adler)", gender: "Feminino", race: "Branco", icon: "👁️", enabled: true },
+      { id: "f30", name: "Rachel Summers (Fênix II)", gender: "Feminino", race: "Branco", icon: "🔥", enabled: true },
+      { id: "f31", name: "Hope Summers", gender: "Feminino", race: "Branco", icon: "✨", enabled: true },
+      { id: "f32", name: "Cuckoo / Stepford Cuckoos (Irmãs Frost)", gender: "Feminino", race: "Branco", icon: "👯", enabled: true },
+      { id: "f33", name: "Siryn (Theresa Rourke Cassidy)", gender: "Feminino", race: "Branco", icon: "🔊", enabled: true },
+      { id: "f34", name: "Tabitha Smith (Dinamite / Boom-Boom)", gender: "Feminino", race: "Branco", icon: "💣", enabled: true },
+      { id: "f35", name: "Sábia (Tessa)", gender: "Feminino", race: "Branco", icon: "💻", enabled: true },
+      { id: "f36", name: "Hepzibah", gender: "Feminino", race: "Outro / Metálico", icon: "🚀", enabled: true },
+      { id: "f37", name: "Espiral (Rita Wayword)", gender: "Feminino", race: "Branco", icon: "⚔️", enabled: true },
+      { id: "f38", name: "Satânico / Medusalith / Tempo (Heather Tucker)", gender: "Feminino", race: "Negro", icon: "⏰", enabled: true },
+      { id: "f39", name: "Oya (Idie Okonkwo)", gender: "Feminino", race: "Negro", icon: "❄️", enabled: true },
+      { id: "f40", name: "Karima Shapandar (Sentinela Ômega)", gender: "Feminino", race: "Pardo / Latino", icon: "🤖", enabled: true },
+      { id: "f41", name: "Dobra / Fold / Cascavel / Garota Marvel (Jean)", gender: "Feminino", race: "Branco", icon: "🌟", enabled: true },
+      { id: "f42", name: "Surge (Noriko Ashida)", gender: "Feminino", race: "Asiático", icon: "⚡", enabled: true },
+      { id: "f43", name: "Dust (Sooraya Qadir)", gender: "Feminino", race: "Pardo / Latino", icon: "🌪️", enabled: true },
+      { id: "f44", name: "Mercury (Cessily Kincaid)", gender: "Feminino", race: "Outro / Metálico", icon: "💧", enabled: true },
+      { id: "f45", name: "Míssil / Husk (Paige Elizabeth Guthrie)", gender: "Feminino", race: "Branco", icon: "🧬", enabled: true }
+    ];
+
+    const STORAGE_KEY = "roleta_xmen_v3";
+    const HISTORY_KEY = "roleta_xmen_history_v3";
+
+    let characters = loadCharacters();
+    let history = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    let currentTab = "Masculino";
+    let autoDownload = true;
+    let soundEnabled = true;
+    let currentAngle = 0;
+    let isSpinning = false;
+    let lastWinner = null;
+
+    const wheelCanvas = document.getElementById("wheel");
+    const ctx = wheelCanvas.getContext("2d");
+    const previewCanvas = document.getElementById("previewCanvas");
+    const pCtx = previewCanvas.getContext("2d");
+
+    const colors = ["#1e3a8a", "#0f172a", "#ca8a04", "#0284c7", "#334155", "#1d4ed8", "#a16207"];
+
+    function loadCharacters() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return DEFAULT_CHARACTERS.map(c => ({ ...c }));
+    }
+
+    function saveCharacters() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
+    }
+
+    function saveHistory() {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    }
+
+    function getFilteredList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const race = document.getElementById("raceFilter").value;
+      return characters.filter(c => {
+        const matchTab = currentTab === "Todos" || c.gender === currentTab;
+        const matchRace = race === "Todas" || c.race === race;
+        const matchQuery = !q || c.name.toLowerCase().includes(q) || c.race.toLowerCase().includes(q);
+        return matchTab && matchRace && matchQuery;
+      });
+    }
+
+    function getActiveWheelItems() {
+      return getFilteredList().filter(c => c.enabled);
+    }
+
+    function updateCounts() {
+      document.getElementById("count-m").textContent = characters.filter(c => c.gender === "Masculino").length;
+      document.getElementById("count-f").textContent = characters.filter(c => c.gender === "Feminino").length;
+      document.getElementById("count-all").textContent = characters.length;
+    }
+
+    function renderList() {
+      updateCounts();
+      const listEl = document.getElementById("charList");
+      const items = getFilteredList();
+      listEl.innerHTML = "";
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div style="color:var(--muted);text-align:center;padding:1rem;font-size:0.85rem;">Nenhum mutante encontrado com esse filtro.</div>`;
+        drawWheel();
+        return;
+      }
+
+      items.forEach(c => {
+        const row = document.createElement("div");
+        row.className = "char-item";
+        row.innerHTML = `
+          <input type="checkbox" ${c.enabled ? "checked" : ""} aria-label="Ativar ${c.name}" />
+          <span style="font-size:1.1rem;">${c.icon || "🧬"}</span>
+          <div class="char-info">
+            <div class="char-name" title="${c.name}">${c.name}</div>
+            <div class="char-meta">
+              <span class="badge">${c.gender}</span>
+              <span class="badge badge-race">${c.race}</span>
+            </div>
+          </div>
+        `;
+        row.querySelector("input").addEventListener("change", (e) => {
+          c.enabled = e.target.checked;
+          saveCharacters();
+          drawWheel();
+        });
+        listEl.appendChild(row);
+      });
+
+      drawWheel();
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("historyList");
+      if (history.length === 0) {
+        el.innerHTML = `<span style="font-size:0.75rem;color:var(--muted);">Nenhum sorteio ainda.</span>`;
+        return;
+      }
+      el.innerHTML = history.map(h => `<span class="history-chip">${h.icon || "🧬"} ${h.name.split(" (")[0]}</span>`).join("");
+    }
+
+    function drawWheel() {
+      const items = getActiveWheelItems();
+      const cx = wheelCanvas.width / 2;
+      const cy = wheelCanvas.height / 2;
+      const r = cx - 8;
+
+      ctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+
+      if (items.length === 0) {
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Selecione pelo menos 1 mutante", cx, cy);
+        document.getElementById("spinStatus").textContent = "Nenhum mutante ativo na roleta.";
+        return;
+      }
+
+      document.getElementById("spinStatus").textContent = `${items.length} mutante(s) na roleta.`;
+      const arc = (Math.PI * 2) / items.length;
+      const fontSize = Math.max(9, Math.min(18, Math.floor(420 / items.length)));
+
+      items.forEach((item, i) => {
+        const start = currentAngle + i * arc;
+        const end = start + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        const shortName = item.name.length > 26 ? item.name.slice(0, 24) + "…" : item.name;
+        ctx.fillText(`${shortName} ${item.icon || ""}`, r - 18, fontSize / 3);
+        ctx.restore();
+      });
+    }
+
+    function playTick() {
+      if (!soundEnabled) return;
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    function spin() {
+      if (isSpinning) return;
+      const items = getActiveWheelItems();
+      if (items.length === 0) return;
+
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+
+      const spinDuration = 4200 + Math.random() * 1200;
+      const startAngle = currentAngle;
+      const extraRotation = (Math.PI * 2) * (6 + Math.random() * 4);
+      const startTime = performance.now();
+      let lastSector = -1;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / spinDuration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        currentAngle = startAngle + extraRotation * eased;
+        drawWheel();
+
+        const arc = (Math.PI * 2) / items.length;
+        const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const sector = Math.floor(pointerAngle / arc) % items.length;
+        if (sector !== lastSector) {
+          lastSector = sector;
+          playTick();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          document.getElementById("spinBtn").disabled = false;
+          showWinner(items[sector]);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function generateCardImage(winner) {
+      const w = previewCanvas.width;
+      const h = previewCanvas.height;
+
+      const grad = pCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#0a1020");
+      grad.addColorStop(1, "#1e3a8a");
+      pCtx.fillStyle = grad;
+      pCtx.fillRect(0, 0, w, h);
+
+      pCtx.strokeStyle = "#facc15";
+      pCtx.lineWidth = 10;
+      pCtx.strokeRect(20, 20, w - 40, h - 40);
+
+      pCtx.fillStyle = "#facc15";
+      pCtx.font = "bold 26px sans-serif";
+      pCtx.textAlign = "center";
+      pCtx.fillText("ROLETA DOS X-MEN • PERSONAGEM SORTEADO", w / 2, 85);
+
+      pCtx.font = "80px sans-serif";
+      pCtx.fillText(winner.icon || "🧬", w / 2, 185);
+
+      pCtx.fillStyle = "#ffffff";
+      const nameFont = winner.name.length > 30 ? 32 : 40;
+      pCtx.font = `900 ${nameFont}px sans-serif`;
+      pCtx.fillText(winner.name, w / 2, 265);
+
+      pCtx.fillStyle = "#38bdf8";
+      pCtx.font = "bold 28px sans-serif";
+      pCtx.fillText(`${winner.gender}  •  ${winner.race}`, w / 2, 330);
+
+      pCtx.fillStyle = "#94a3b8";
+      pCtx.font = "20px sans-serif";
+      pCtx.fillText("https://roletaxmen.onrender.com", w / 2, 395);
+    }
+
+    function downloadCard(winner) {
+      const link = document.createElement("a");
+      const safeName = winner.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      link.download = `xmen-${safeName}.png`;
+      link.href = previewCanvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function showWinner(winner) {
+      lastWinner = winner;
+      history.unshift(winner);
+      history = history.slice(0, 15);
+      saveHistory();
+      renderHistory();
+
+      document.getElementById("modalTitle").textContent = `${winner.icon || "🧬"} ${winner.name}`;
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge">${winner.gender}</span>
+        <span class="badge badge-race">${winner.race}</span>
+      `;
+
+      const query = encodeURIComponent(`${winner.name} X-Men Marvel`);
+      document.getElementById("googleImgLink").href = `https://www.google.com/search?tbm=isch&q=${query}`;
+
+      generateCardImage(winner);
+      document.getElementById("resultModal").classList.add("open");
+
+      if (autoDownload) {
+        downloadCard(winner);
+      }
+    }
+
+    // Eventos
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderList();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderList);
+    document.getElementById("raceFilter").addEventListener("change", renderList);
+    document.getElementById("spinBtn").addEventListener("click", spin);
+
+    document.getElementById("selectAllBtn").addEventListener("click", () => {
+      getFilteredList().forEach(c => c.enabled = true);
+      saveCharacters();
+      renderList();
+    });
+
+    document.getElementById("deselectAllBtn").addEventListener("click", () => {
+      getFilteredList().forEach(c => c.enabled = false);
+      saveCharacters();
+      renderList();
+    });
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const gender = document.getElementById("newGender").value;
+      const race = document.getElementById("newRace").value;
+      if (!name) return;
+      characters.unshift({
+        id: "custom_" + Date.now(),
+        name,
+        gender,
+        race,
+        icon: "🧬",
+        enabled: true
+      });
+      saveCharacters();
+      e.target.reset();
+      renderList();
+    });
+
+    document.getElementById("toggleAutoDownload").addEventListener("click", (e) => {
+      autoDownload = !autoDownload;
+      e.target.textContent = `Auto-Baixar: ${autoDownload ? "ON" : "OFF"}`;
+      e.target.classList.toggle("btn-active", autoDownload);
+    });
+
+    document.getElementById("toggleSound").addEventListener("click", (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = `Som: ${soundEnabled ? "ON" : "OFF"}`;
+      e.target.classList.toggle("btn-active", soundEnabled);
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (confirm("Resetar toda a lista de personagens para o padrão?")) {
+        characters = DEFAULT_CHARACTERS.map(c => ({ ...c }));
+        saveCharacters();
+        renderList();
+      }
+    });
+
+    document.getElementById("downloadCardBtn").addEventListener("click", () => {
+      if (lastWinner) downloadCard(lastWinner);
+    });
+
+    document.getElementById("removeWinnerBtn").addEventListener("click", () => {
+      if (lastWinner) {
+        const target = characters.find(c => c.id === lastWinner.id);
+        if (target) target.enabled = false;
+        saveCharacters();
+        renderList();
+      }
+      document.getElementById("resultModal").classList.remove("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("resultModal").classList.remove("open");
+    });
+
+    // Inicializar
+    renderList();
+    renderHistory();
+  </script>
+</body>
+</html>
